@@ -1,0 +1,150 @@
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.9rem;
+  padding: 0;
+  align-self: flex-start;
+}
+
+.back:hover {
+  color: #111;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.input {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #111;
+}
+
+.submit {
+  padding: 0.875rem;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.submit:not(:disabled):hover {
+  background: #333;
+}
+
+.divider {
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.importBtn {
+  padding: 0.75rem;
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.importBtn:hover {
+  background: #f5f5f5;
+}
+
+.importBadge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f0f7f0;
+  border: 1px solid #c3e0c3;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.importInfo {
+  color: #333;
+  line-height: 1.4;
+}
+
+.inferredName {
+  font-weight: 600;
+}
+
+.clearImport {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.clearImport:hover {
+  color: #c00;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.parseError {
+  color: #c00;
+  font-size: 0.85rem;
+  margin: 0;
+}

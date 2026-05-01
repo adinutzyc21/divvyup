@@ -1,0 +1,212 @@
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.9rem;
+  padding: 0;
+  align-self: flex-start;
+}
+
+.back:hover {
+  color: #111;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.topicName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sub {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.settlement {
+  background: #f0f7f0;
+  border: 1px solid #c3e0c3;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a5c1a;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.table th {
+  font-weight: 600;
+  color: #555;
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+}
+
+.editRow td {
+  padding: 0.4rem 0.5rem;
+}
+
+.editInput,
+.costInput,
+.editSelect {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  outline: none;
+}
+
+.editInput:focus,
+.costInput:focus,
+.editSelect:focus {
+  border-color: #111;
+}
+
+.costWrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.costWrapper:focus-within {
+  border-color: #111;
+}
+
+.currencySymbol {
+  padding: 0.35rem 0.3rem 0.35rem 0.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.costInput {
+  border: none;
+  border-radius: 0;
+  padding-left: 0;
+}
+
+.actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.editBtn {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.editBtn:hover {
+  background: #f5f5f5;
+  color: #111;
+}
+
+.saveBtn {
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.saveBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.saveBtn:not(:disabled):hover {
+  background: #333;
+}
+
+.cancelBtn {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.cancelBtn:hover {
+  background: #f5f5f5;
+}
+
+.bottomActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.importError {
+  color: #c00;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.secondary {
+  flex: 1;
+  padding: 0.875rem;
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.secondary:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
