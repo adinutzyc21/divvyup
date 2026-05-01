@@ -1,5 +1,7 @@
 # DivvyUp
 
+**Live app: [divvyup-six.vercel.app](https://divvyup-six.vercel.app)**
+
 A lightweight, two-person expense splitter. Track shared costs across multiple topics (trips, projects, shared bills), then settle up in one click.
 
 ## Features
