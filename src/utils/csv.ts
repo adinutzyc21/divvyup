@@ -56,6 +56,10 @@ export function parseCsvExpenses(text: string): ParsedCsv | null {
     let paidBy: Payer = 'me';
     if (paidByStr === 'Split equally') {
       paidBy = 'split';
+    } else if (paidByStr === 'I owe all') {
+      paidBy = 'them-all';
+    } else if (paidByStr?.endsWith(' owes all')) {
+      paidBy = 'me-all';
     } else if (paidByStr && paidByStr !== 'Me') {
       paidBy = 'them';
       if (!inferredOtherName) inferredOtherName = paidByStr;
@@ -97,7 +101,11 @@ export function downloadCsv(expenses: Expense[], topicName: string, otherPersonN
     ...expenses.map(e => [
       e.name,
       formatCents(e.cost),
-      e.paidBy === 'me' ? 'Me' : e.paidBy === 'them' ? otherPersonName : 'Split equally',
+      e.paidBy === 'me' ? 'Me' :
+      e.paidBy === 'them' ? otherPersonName :
+      e.paidBy === 'split' ? 'Split equally' :
+      e.paidBy === 'me-all' ? `${otherPersonName} owes all` :
+      'I owe all',
     ]),
     [],
     ['Result', settlementText],

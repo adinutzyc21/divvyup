@@ -124,9 +124,11 @@ export function ResultsScreen({ topic, onAddMore, onHome, onUpdateExpense, onImp
                         value={editPaidBy}
                         onChange={ev => setEditPaidBy(ev.target.value as Payer)}
                       >
-                        <option value="me">Me</option>
-                        <option value="them">{topic.otherPersonName}</option>
+                        <option value="me">I paid</option>
+                        <option value="them">{topic.otherPersonName} paid</option>
                         <option value="split">Split equally</option>
+                        <option value="me-all">{topic.otherPersonName} owes the whole sum</option>
+                        <option value="them-all">I owe the whole sum</option>
                       </select>
                     </td>
                     <td className={styles.actions}>
@@ -141,7 +143,13 @@ export function ResultsScreen({ topic, onAddMore, onHome, onUpdateExpense, onImp
                 <tr key={e.id}>
                   <td>{e.name}</td>
                   <td>{formatCents(e.cost)}</td>
-                  <td>{e.paidBy === 'me' ? 'Me' : e.paidBy === 'them' ? topic.otherPersonName : 'Split equally'}</td>
+                  <td>{
+                    e.paidBy === 'me' ? 'I paid' :
+                    e.paidBy === 'them' ? `${topic.otherPersonName} paid` :
+                    e.paidBy === 'split' ? 'Split equally' :
+                    e.paidBy === 'me-all' ? `${topic.otherPersonName} owes all` :
+                    'I owe all'
+                  }</td>
                   <td className={styles.actions}>
                     <button className={styles.editBtn} onClick={() => startEdit(e)}>Edit</button>
                   </td>

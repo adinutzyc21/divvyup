@@ -8,9 +8,11 @@ interface Props {
 }
 
 const options: { value: Payer; label: (other: string) => string }[] = [
-  { value: 'me', label: () => 'I paid' },
-  { value: 'them', label: other => `${other} paid` },
-  { value: 'split', label: () => 'We split it equally' },
+  { value: 'me',       label: () => 'I paid' },
+  { value: 'them',     label: other => `${other} paid` },
+  { value: 'split',    label: () => 'We split it equally' },
+  { value: 'me-all',   label: other => `${other} owes the whole sum` },
+  { value: 'them-all', label: () => 'I owe the whole sum' },
 ];
 
 export function ExpensePaidBy({ value, otherPersonName, onChange }: Props) {

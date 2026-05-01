@@ -1,4 +1,4 @@
-export type Payer = 'me' | 'them' | 'split';
+export type Payer = 'me' | 'them' | 'split' | 'me-all' | 'them-all';
 
 export interface Expense {
   id: string;

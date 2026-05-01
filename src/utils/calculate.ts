@@ -9,12 +9,11 @@ export function calculate(expenses: Expense[]): Settlement {
   let balance = 0; // positive = they owe me, negative = I owe them
 
   for (const e of expenses) {
-    if (e.paidBy === 'me') {
-      balance += Math.ceil(e.cost / 2);
-    } else if (e.paidBy === 'them') {
-      balance -= Math.floor(e.cost / 2);
-    }
-    // 'split': each paid their own half, no net change
+    if (e.paidBy === 'me')        balance += Math.ceil(e.cost / 2);
+    else if (e.paidBy === 'them') balance -= Math.floor(e.cost / 2);
+    else if (e.paidBy === 'them-all') balance -= e.cost;
+    else if (e.paidBy === 'me-all')   balance += e.cost;
+    // 'split': no net change
   }
 
   if (balance > 0) return { debtor: 'them', amountCents: balance };
